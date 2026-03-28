@@ -1,4 +1,5 @@
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import { useState } from "react";
 const LOCAL_PHOTOS = [
   {
     id: 1,
@@ -65,6 +66,7 @@ export default function Main() {
   function handleSubmit(e: React.SubmitEvent) {
     e.preventDefault();
   }
+  const [isHover, setIsHover] = useState<number | null>(null);
   return (
     <main className="mt-3">
       <form role="search" onSubmit={handleSubmit}>
@@ -79,8 +81,25 @@ export default function Main() {
       </form>
       <div className="columns-2 sm:columns-3 lg:columns-4 xl:columns-5 2xl:columns-6 gap-4 mt-4">
         {LOCAL_PHOTOS.map((photo) => (
-          <div key={photo.id} className="break-inside-avoid mb-4">
-            <img className="rounded-3xl" src={photo.url} alt={photo.title} />
+          <div
+            key={photo.id}
+            onMouseEnter={() => setIsHover(photo.id)}
+            onMouseLeave={() => setIsHover(null)}
+            className="relative group break-inside-avoid mb-4"
+          >
+            <img
+              className={`rounded-3xl ${isHover == photo.id && "brightness-75"}`}
+              src={photo.url}
+              alt={photo.title}
+            />
+            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors rounded-3xl flex gap-3">
+              <button className=" absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity">
+                Try on
+              </button>
+              <button className="p-3 bg-red-600 text-white rounded-2xl font-roboto text-lg absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                Save
+              </button>
+            </div>
           </div>
         ))}
       </div>
